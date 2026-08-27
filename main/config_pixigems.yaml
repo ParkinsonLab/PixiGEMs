@@ -1,0 +1,107 @@
+# Config file to run pixigems.smk pipeline.
+
+# Path to where pixi workspace was installed:
+pixi_workspace: "/your_path_to_/pixigems"
+
+# fastqc parameters:
+fastqc:
+    threads: 192
+    time: 60
+
+# BBDuk parameters:
+bbduk:
+    ref: "adapters"
+    k: 23
+    hdist: 1
+    threads: 192
+    mink: 11
+    trimq: 28
+    minlen: 30
+    maq: 28
+    trimpolyg: 10
+    time: 60
+
+# Bowtie2 parameters for building the index (host filter and contig coverage):
+bowtie_index:
+    threads: 192
+    time: 300
+
+# Bowtie2 parameters for mapping (host filter and contig coverage):
+bowtie2:
+    threads: 192
+    time: 300
+
+# Samtools parameters:
+samtools:
+    threads: 192
+    time: 300
+
+# Kraken2 parameters:
+kraken2:
+    threads: 192
+    time: 120
+    kraken_db: "/your_path_to/Kraken_db/"
+    confidence: 0
+    memory_mapping: ""  # Set to "--memory-mapping" to enable memory mapping, or "" to disable it.
+
+# MEGAHIT parameters:
+megahit:
+    threads: 192
+    time: 600
+    contig_l: 1000
+
+# MetaBAT2 parameters:
+metabat:
+    threads: 192
+    time: 300
+
+# MaxBin2 parameters:
+maxbin:
+    threads: 192
+    time: 300
+
+# CONCOCT (cut step)
+concoct_cut:
+    chunk: 10000
+    overlap: 0
+
+# CONCOCT
+concoct:
+    threads: 192
+    time: 300
+
+# metaWRAP bin refinement & quantification parameters:
+metawrap:
+    threads: 192
+    time: 300
+    completeness: 50
+    contamination: 10
+
+# GTDB-Tk parameters:
+gtdbtk:
+    threads: 192
+    time: 300
+    db: "/your_path_to/gtdbk/release226"
+
+# bakta parameters:
+bakta:
+    threads: 192
+    time: 15
+    bakta_db: "/your_path_to/bakta/db"
+
+# DeepEC parameters:
+deepec:
+    threads: 192
+    time: 15
+    script: "/your_path_to/DeepProZyme/run_deepectransformer.py"
+    g: "cpu"
+
+# gapseq find paramters:
+gapseq_pthwy:
+    threads: 192
+    time: 60
+
+# gapseq find-transport parameters:
+gapseq_trnsprt:
+    threads: 192
+    time: 60
