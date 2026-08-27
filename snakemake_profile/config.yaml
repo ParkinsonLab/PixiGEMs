@@ -1,0 +1,22 @@
+# Config to run snakemake 9.9 with SLURM
+
+executor: slurm
+# Maximum number of jobs to submit concurrently
+jobs: 20
+# Number of cores used by local snakemake rules
+local-cores: 1
+# Maximum number of jobs to submit per second
+max-jobs-per-second: 5
+# Maximum number of job status checks per second
+max-status-checks-per-second: 10
+# Number of times Snakemake tries to restart a failed job
+restart-times: 1
+
+# Default resources
+default-resources:
+    slurm_account: "your_account_name"
+    slurm_partition: "your_partition_name"
+    runtime: "24h"
+    nodes: 1
+    mem_mb: ""
+    disk_mb: ""
