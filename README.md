@@ -157,19 +157,19 @@ Create your working directory anywhere on your device. This will store all the p
  The folder project_dir/model is a symlink using the following code: <code>ln -s path_to_where_you_installed_deepec/DeepProZyme/model</code>
 
  The folder project_dir/Rostlab is a symlink using the following code: <code>ln -s path_to_where_you_installed_deepec/DeepProZyme/Rostlab</code>
+
 ```
 |-- project_dir
        |-- **ref_genome**
               |-- host genome .fna file
        |-- **raw_data**
               |-- raw fastq files for paired end reads. Files named with the extensions **_1.fastq** and **_2.fastq**
-       |--copied snakemake file from this github: pixigems.smk
-       |--copied configuration file from this github: config_pixigems.yaml
+       |--copied snakemake file from this GitHub repository: pixigems.smk
+       |--copied configuration file from this GitHub repository: config_pixigems.yaml
        |-- **model**: symlink from DeepEC directory
        |-- **Rostlab**: symlin from DeepEC directory
-       |-- config file: config_pixigems.yaml (copied)
 ```
-After running the pipleline a folder will be created for every sample. Within the sample folder will be directories containing results for result producing steps of the pipeline.
+After running the pipleline, a folder will be created for each sample. Within the sample folder will be directories containing results for result producing steps of the pipeline. For a full description of the directories see documentation/OutputDescriptions.md in this GitHub repository.
         
 ## Configuration File Modification
 The file config_pixigems.yaml contains all of the hyperparameters for each tool in every step of the pipeline. All can be changed according to your desired output. The following changes must be made before running the pipeline:
