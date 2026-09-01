@@ -77,7 +77,7 @@ Each database should have read and write permissions.
     checkm data setRoot /your_dir_to_database/checkm_database
     checkm test test_checkm # make sure every test says [passed] (if not, check directories)
     ```
-8. Installing Bakta DB
+8. Install the Bakta database. This step is only needed if you do not have a version of the full Bakta database downloaded and accessible to the project working directory.
    ```
    pixi shell -e bakta
    # create or move to the directory where you are going to install the DB
