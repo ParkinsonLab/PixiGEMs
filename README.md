@@ -152,7 +152,11 @@ Create your working directory anywhere on your device. This will store all the p
     ```
 
 ## File structure
- Folder names surrounded by ** must be named exactly as written
+ Folder names surrounded by ** must be named exactly as written. 
+
+ The folder project_dir/model is a symlink using the following code: <code>ln -s path_to_where_you_installed_deepec/DeepProZyme/model</code>
+
+ The folder project_dir/Rostlab is a symlink using the following code: <code>ln -s path_to_where_you_installed_deepec/DeepProZyme/Rostlab</code>
 ```
 |-- project_dir
        |-- **ref_genome**
@@ -161,8 +165,8 @@ Create your working directory anywhere on your device. This will store all the p
               |-- raw fastq files for paired end reads. Files named with the extensions **_1.fastq** and **_2.fastq**
        |--copied snakemake file from this github: pixigems.smk
        |--copied configuration file from this github: config_pixigems.yaml
-       |-- **model**: symlink from DeepEC directory (<code>ln -s path_to_where_you_installed_deepec/DeepProZyme/model</code>)
-       |-- **Rostlab**: symlin from DeepEC directory (<code>ln -s path_to_where_you_installed_deepec/DeepProZyme/Rostlab</code>)
+       |-- **model**: symlink from DeepEC directory
+       |-- **Rostlab**: symlin from DeepEC directory
        |-- config file: config_pixigems.yaml (copied)
 ```
 After running the pipleline a folder will be created for every sample. Within the sample folder will be directories containing results for result producing steps of the pipeline.
