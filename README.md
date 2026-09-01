@@ -52,6 +52,7 @@ All databases should be accessible from the directory you will be running the pi
 2. Copy the pixi.toml file from this github repository to the `pixigems` folder and overwrite the existing pixi.toml file
 
 4. Install the workspace <code>pixi install</code>
+    - If you receive and HTTP error one of the necessary servers for environment creation is currently unaccessible. Try again later.
 
 5. Check the installation and install environments by activating the shell workspace
    ```shell
