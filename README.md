@@ -120,7 +120,7 @@ Each database should have read and write permissions.
   - Install cobrarCPLEX for use with gapseq (https://github.com/Waschina/cobrarCPLEX/tree/main) inside of the pixi shell.
       ```
       R
-      remotes::install_github("Waschina/cobrarCPLEX", configure.args="--with-cplex-dir=/your_cplex_dir/cplex")
+      remotes::install_github("Waschina/cobrarCPLEX", configure.args="--with-cplex-dir=/your_cplex_dir/cplex") # update all
       q() # do not save workspace
       ```
 7. Run a gapseq test <code>gapseq test</code>. The output should show that all tests were passed, and CPLEX was found. If gapseq was correctly added to your path, this should be able to be run from any directory. You can now <code>exit</code> the pixi environment
