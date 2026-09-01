@@ -76,6 +76,7 @@ Each database should have read and write permissions.
     pixi shell -e metawrap
     checkm data setRoot /your_dir_to_database/checkm_database
     checkm test test_checkm # make sure every test says [passed] (if not, check directories)
+    exit
     ```
 8. Install the Bakta database. This step is only needed if you do not have a version of the full Bakta database downloaded and accessible to the project working directory.
    ```
