@@ -115,7 +115,7 @@ Each database should have read and write permissions.
     - Select the CPLEX package, and download link
     - On the download page, select the correct version for your machine and the HTTP option, in our case CPLEX Studio 22.12 for linux_x86_64.
     - Downlaod the software and move it to your desired directory
-  - Activate pixi environment <code>pixi shell -m your_path/pixigems</code>
+  - If you exited out of the pixi shell, activate pixi environment <code>pixi shell -m your_path/pixigems</code>
   - Install the software by running <code>bash cplex_studio2212.linux_x86_64.bin</code> (culex file has to match the one you downloaded). Follow the on-screen instructions.
   - Install cobrarCPLEX for use with gapseq (https://github.com/Waschina/cobrarCPLEX/tree/main)
       ```
