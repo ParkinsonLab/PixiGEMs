@@ -11,7 +11,7 @@ All databases should be accessible from the directory you will be running the pi
 
 1. **Host Reference Genome**
 
-    This genome will be used to remove host reads during data cleaning with BBDuk. For example, if you are working with a human microbiome sample download a human reference genome. 
+    The host genome will be used to remove host reads during data cleaning with BBDuk. For example, if you are working with a human microbiome sample download a human reference genome. 
       - Host genomes can be found on the NCBI website.
       - If needed, unzip the downloaded file. A `*.fna` fasta file should be visible.
 
