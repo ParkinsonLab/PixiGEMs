@@ -44,17 +44,17 @@ All databases should be accessible from the directory you will be running the pi
     The datbase directory will be referred to as <code>GTDB_database/releaseName</code>.
 
 # Set-Up Project Workspace With Pixi
-1. Create a directory for the pixi workspace. You can use any name, in this example we chose `pixigems`.
+1. Create a directory for the pixi workspace. You can use any name, in this example we chose `pixigems`
     ```
     pixi init pixigems
     cd pixigems
     ```
-2. Copy the pixi.toml file from this github repository to the `pixigems` folder and overwrite the existing pixi.toml file
+2. Copy the pixi.toml file from this github repository to the `pixigems` folder and overwrite the existing pixi.toml file.
 
 4. Install the workspace <code>pixi install</code>
     - If you receive and HTTP error one of the necessary servers for environment creation is currently unaccessible. Try again later.
 
-5. Check the installation and install environments by activating the shell workspace
+5. Check the installation and complete installation of each environment by activating the shell workspaces:
    ```shell
    pixi shell
    exit
@@ -67,6 +67,8 @@ All databases should be accessible from the directory you will be running the pi
    pixi shell -e deepec
    exit
    ```
+   - You may receive a warning about post-link scripts for the deepec environment, you can safely ignore this warning.
+     
 7. Link the CheckM database and test it.
    ```
     pixi shell -e metawrap
