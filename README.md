@@ -7,7 +7,8 @@ PixiGEMs is a metagenomic pipeline that generates genome-scale metabolic models 
 2. Make sure you have pixi installed: https://docs.modular.com/pixi/. 
 
 ## Preparing Databases
-All databases should be accessible from the directory you will be running the pipleine (here called the working directory)
+All databases should be accessible from the directory you will be running the pipleine (here called the working directory). 
+Each database should have read and write permissions.
 
 1. **Host Reference Genome**
 
@@ -33,6 +34,7 @@ All databases should be accessible from the directory you will be running the pi
       tar -xvf *.tar.gz
       rm *.gz
       cd ../
+      ```
             
 5. **GTDB Database** 
     
