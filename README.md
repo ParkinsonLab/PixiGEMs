@@ -177,7 +177,7 @@ The file config_pixigems.yaml contains all of the hyperparameters for each tool 
 1. Line 4: change the pixi workspace directory to point to your pixi workspace: your_path/pixigems.
 2. Line 43: change the db path for Kraken2.
 3. Line 84: change the db path for GTDB-tk to point to your database: GTDB_database/release.
-4. Line 87: change the db path for bakta.
+4. Line 90: change the db path for bakta.
 5. Line 96: specify where the script `run_deepectransformer.py` from DeepEC is stored.
 6. This code was designed to run on a high performance cluster (HPC) with 192 threads. If you are running locally, or have less threads available please adjust every instance in the file accordingly.
 
