@@ -138,11 +138,13 @@ Each database should have read and write permissions.
     <code>git clone https://huggingface.co/Rostlab/prot_bert_bfd</code>
    After installing you would have to copy or symlink some of the DeepEC folders to your working directory. See "File structure" below.
 
-## Snakemake profile
+## Snakemake profile & cache folder
 To run the pipeline on a HPC you need a snakemake profile.
 1. In your home directory, create a folder called snakemake <code>mkdir snakemake</code>
 2. Copy the file config.yaml from this github (inside snakemake_profile folder) to the snakemake directory
 3. Edit file where needed (i.e. to match your HPC account information)
+
+Some HPCs have their cache directory set to the home directory. However if home directory cannot be modified from computing nodes snakemake will fail as it cannot write into the cache. To overcome this issue you can add the following line to your bash profile (`.bashrc`): `export XDG_CACHE_HOME=/scratch/your_path/to_new_cache`, to specify a new cache directory that can be modified. Note that the cache directory must exist, so you have to created first if it is not already present.
 
 # Run Your Project
 Create your working directory anywhere on your device. This will store all the pipeline's data and results. In this example the name of our working directory will be <code>project_dir</code>.
