@@ -172,6 +172,14 @@ Create your working directory anywhere on your device. This will store all the p
        |-- **Rostlab**: symlin from DeepEC directory
 ```
 After running the pipleline, a folder will be created for each sample. Within the sample folder will be directories containing results for result producing steps of the pipeline. For a full description of the directories see documentation/OutputDescriptions.md in this GitHub repository.
+
+Raw data must be fastq files with the following format:
+```    
+    @HEADER
+    SEQUENCE 
+    +
+    QUALITY
+```
         
 ## Configuration File Modification
 The file config_pixigems.yaml contains all of the hyperparameters for each tool in every step of the pipeline. All can be changed according to your desired output. The following changes must be made before running the pipeline:
