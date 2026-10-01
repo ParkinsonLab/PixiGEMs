@@ -634,7 +634,8 @@ rule metabat:
         contigs="{IDS}/assembly/mags/final_contigs_new_header.fa",
         depth="{IDS}/binning/coverage/{IDS}_depth.txt"
     output:
-        temp(directory("{IDS}/binning/metabat/metabat_output"))
+        bininfo= "{IDS}/binning/metabat/metabat_output/bins.BinInfo.txt",
+        binsmember = "{IDS}/binning/metabat/metabat_output/bins.BinMembers.txt"
     params:
         threads = config["metabat"]["threads"],
         basename = "{IDS}/binning/metabat/metabat_output/bins"
@@ -653,11 +654,13 @@ rule metabat:
 rule metabat_new_header:
     localrule: True
     input:
-        "{IDS}/binning/metabat/metabat_output"
+        bininfo= "{IDS}/binning/metabat/metabat_output/bins.BinInfo.txt",
+        binsmember = "{IDS}/binning/metabat/metabat_output/bins.BinMembers.txt"
     output:
         dir = directory("{IDS}/binning/metabat/{IDS}_metabat_bins"),
         headers = "{IDS}/binning/metabat/old_headers.txt",
-        BinInfo = "{IDS}/binning/metabat/BinInfo.txt"
+        BinInfo = "{IDS}/binning/metabat/bins.BinInfo.txt",
+        BinMembers = "{IDS}/binning/metabat/bins.BinMembers.txt"
     params:
         path2out = "{IDS}/binning/metabat/{IDS}_metabat_bins",
         path2bins = "{IDS}/binning/metabat/metabat_output",
@@ -671,10 +674,12 @@ rule metabat_new_header:
         '''
         mkdir {output.dir} 2> {log.err};
         grep '>' {params.path2bins}/*.fa > {params.path2metabat}/old_headers.txt 2>> {log.err};
-        mv {params.path2bins}/bins.BinInfo.txt {params.path2metabat}/BinInfo.txt 2>> {log.err};
+        mv {input.bininfo} {output.BinInfo} 2>> {log.err};
+        mv {input.binsmember} {output.BinMembers} 2>> {log.err};
         for bin in {params.path2bins}/*.fa; do
 	        sed 's/\\(>k[0-9]\\+_[0-9]\\+\\).\\+/\\1/g' $bin > {params.path2out}/${{bin##*/}} 2>> {log.err};
         done
+        rm -rf {params.path2bins} 2>> {log.err}
         '''
 
 rule depth_maxbin_format:
