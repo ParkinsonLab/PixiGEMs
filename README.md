@@ -45,7 +45,7 @@ Each database should have read and write permissions.
 
     The datbase directory will be referred to as <code>GTDB_database/releaseName</code>.
 
-# Set-Up Project Workspace With Pixi
+# Set-Up Pixi Workspace (Automatic Tool Installations and Pixi Environment Creation)
 1. Create a directory for the pixi workspace. You can use any name, in this example we chose `pixigems`
     ```
     pixi init pixigems
@@ -146,7 +146,7 @@ To run the pipeline on a HPC you need a snakemake profile.
 
 Some HPCs have their cache directory set to the home directory. However if home directory cannot be modified from computing nodes snakemake will fail as it cannot write into the cache. To overcome this issue you can add the following line to your bash profile (`.bashrc`): `export XDG_CACHE_HOME=/scratch/your_path/to_new_cache`, to specify a new cache directory that can be modified. Note that the cache directory must exist, so you have to created first if it is not already present.
 
-# Run Your Project
+# Set-Up Project Workspace and Run Pipeline
 Create your working directory anywhere on your device. This will store all the pipeline's data and results. In this example the name of our working directory will be <code>project_dir</code>.
     ```
     mkdir project_dir
