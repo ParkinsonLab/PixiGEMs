@@ -4,7 +4,7 @@ PixiGEMs is a metagenomic pipeline that generates genome-scale metabolic models 
 # Set-up
 1. [NOTE YET] Clone the github repository so you have access to the necessary files: <code>git clone https://github.com/</code>
     - currently have to download the files manually
-2. Make sure you have pixi installed: https://docs.modular.com/pixi/. 
+2. Make sure you have pixi installed: https://pixi.prefix.dev/latest/installation/. 
 
 ## Preparing Databases
 All databases should be accessible from the directory you will be running the pipleine (here called the working directory). 
