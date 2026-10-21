@@ -146,8 +146,8 @@ To run the pipeline on a HPC you need a snakemake profile.
 
 Some HPCs have their cache directory set to the home directory. However if home directory cannot be modified from computing nodes snakemake will fail as it cannot write into the cache. To overcome this issue you can add the following line to your bash profile (`.bashrc`): `export XDG_CACHE_HOME=/scratch/your_path/to_new_cache`, to specify a new cache directory that can be modified. Note that the cache directory must exist, so you have to created first if it is not already present.
 
-# Set-Up Project Workspace and Run Pipeline
-Create your working directory anywhere on your device. This will store all the pipeline's data and results. In this example the name of our working directory will be <code>project_dir</code>.
+# Set-Up Project Directory and Run Pipeline
+Create your working directory (project directory) anywhere on your device. This will store all the pipeline's data and results. In this example the name of our working directory will be <code>project_dir</code>.
     ```
     mkdir project_dir
     cd project_dir
@@ -207,28 +207,18 @@ The file config_pixigems.yaml contains all of the hyperparameters for each tool 
 - We recommend to run Deepec and bakta in a specific node without sharing resources, as they tend to fail.
 
 ### Main Files
-- pixi.toml: stored in the pixi workspace. Used for environment creation, defining tools, versions, and dependencies
-- pixigems.smk: stored in the project directory. Contains the rules and shell code to be run by the pipeline
-- config_pixigems.yaml: stored in the project directory. Contains hyperparameters for rules in pixigems.smk such as number of threads, time allowed for rule completion, and pathways to needed databases.
+- <code>pixi.toml</code>: stored in the pixi workspace. Used for environment creation, defining tools, versions, and dependencies
+- <code>pixigems.smk</code>: stored in the project directory. Contains the rules and shell code to be run by the pipeline
+- <code>config_pixigems.yaml</code>: stored in the project directory. Contains hyperparameters for rules in <code>pixigems.smk</code> such as number of threads, time allowed for rule completion, and pathways to needed databases.
 
 ### Updating Tools
-- When updating tools (done in the pixi.toml file), the rules which use the updated software in pixigems.smk may need to be updated.
-- For example, if GTDBTK is updated to version <code>2.8.0.*</code> in the pixi.toml file (needed for using the 232 release), then in pixigems.smk file <code> run gtdbtk</code> shell command must be updated to remove <code> --skani_sketch_dir {params.mash_db}</code> since the option is deprecated in version 2.8.0. 
+- When updating tools (done in the <code>pixi.toml</code> file), the rules which use the updated software in <code>pixigems.smk</code> may need to be updated.
+- For example, if GTDBTK is updated to version <code>2.8.0.*</code> in the <code>pixi.toml</code> file (needed for using the 232 release), then in <code>pixigems.smk</code> file <code> run gtdbtk</code> shell command must be updated to remove <code> --skani_sketch_dir {params.mash_db}</code> since the option is deprecated in version 2.8.0. 
 
 ### FastQ format
 - Expected 4 lines per read
 - Line 3 of each 4 line block (beginning with +) should contain no characters after '+'. This is the expected format for BBDuk. If your fastq files have 3 lines you can use the following sed command
       <code>sed '3~4s/+.*/+/' input.fastq > output.fastq</code>
-
-### Get Summary Information
-Assuming you are in WORKING_DIR
-1. Summarize raw data information, save file as stats_raw.txt in WORKING_DIR
-   
-    <code>seqkit stats raw_data/*.fastq -j 192 -G "-." -o stats_raw.txt</code>
-    
-2. Summarize the clean data information for each sample, save file as stats_clean.txt in WORKING_DIR. Replace <code>PATTERN</code> with a pattern that identifies all sample folders.
-   
-   <code>seqkit stats PATTERN*/clean/*.fastq -j 192 -G "-." -o stats_clean.txt</code>
 
 3. Summarize the data after host filtering for each sample, save file as stats_host. Replace <code>PATTERN</code> with a pattern that identifies all sample folders.
 
