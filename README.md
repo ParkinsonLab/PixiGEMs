@@ -206,8 +206,14 @@ The file config_pixigems.yaml contains all of the hyperparameters for each tool 
 - You can run portions of the pipeline using the snakemake --until flag followed by the name of the desired rule
 - We recommend to run Deepec and bakta in a specific node without sharing resources, as they tend to fail.
 
+### Main Files
+- pixi.toml: stored in the pixi workspace. Used for environment creation, defining tools, versions, and dependencies
+- pixigems.smk: stored in the project directory. Contains the rules and shell code to be run by the pipeline
+- config_pixigems.yaml: stored in the project directory. Contains hyperparameters for rules in pixigems.smk such as number of threads, time allowed for rule completion, and pathways to needed databases.
+
 ### Updating Tools
-- When updating tools, the pixigems.smk file may need to be updated. For example, if GTDBTK is updated to version 2.8.0.* in the pixi.toml file (needed for using the 232 release), then in pixigems.smk file <code> run gtdbtk</code> shell command must be updated to remove <code> --skani_sketch_dir {params.mash_db}</code> since the option is deprecated in version 2.8. 
+- When updating tools (done in the pixi.toml file), the rules which use the updated software in pixigems.smk may need to be updated.
+- For example, if GTDBTK is updated to version <code>2.8.0.*</code> in the pixi.toml file (needed for using the 232 release), then in pixigems.smk file <code> run gtdbtk</code> shell command must be updated to remove <code> --skani_sketch_dir {params.mash_db}</code> since the option is deprecated in version 2.8.0. 
 
 ### FastQ format
 - Expected 4 lines per read
