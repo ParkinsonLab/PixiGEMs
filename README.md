@@ -2,7 +2,7 @@
 PixiGEMs is a metagenomic pipeline that generates genome-scale metabolic models from raw paired-end sequencing reads.
 
 # Set-up
-1. [NOTE YET] Clone the github repository so you have access to the necessary files: <code>git clone https://github.com/</code>
+1. [NOT YET] Clone the github repository so you have access to the necessary files: <code>git clone https://github.com/</code>
     - currently have to download the files manually
 2. Make sure you have pixi installed: https://pixi.prefix.dev/latest/installation/. 
 
@@ -205,6 +205,9 @@ The file config_pixigems.yaml contains all of the hyperparameters for each tool 
 - The actual code from each step of the pipeline can be seen in the file `pixigems.smk`
 - You can run portions of the pipeline using the snakemake --until flag followed by the name of the desired rule
 - We recommend to run Deepec and bakta in a specific node without sharing resources, as they tend to fail.
+
+### Updating Tools
+- When updating tools, the pixigems.smk file may need to be updated. For example, if GTDBTK is updated to version 2.8.0.* in the pixi.toml file (needed for using the 232 release), then in pixigems.smk file <code> run gtdbtk</code> shell command must be updated to remove <code> --skani_sketch_dir {params.mash_db}</code> since the option is deprecated in version 2.8. 
 
 ### FastQ format
 - Expected 4 lines per read
