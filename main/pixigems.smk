@@ -866,7 +866,7 @@ rule gtdbtk:
     shell:
         '''
         export GTDBTK_DATA_PATH={params.gtdbtk_db};
-        pixi run -e gtdbtk gtdbtk classify_wf --genome_dir {input} --extension fa \
+        pixi run -e gtdbtk gtdbtk classify_wf --genome_dir {input} --skani_sketch_dir {params.mash_db} --extension fa \
         --out_dir {params.basename} --cpus {params.threads} 1> {log.out} 2> {log.err}
         '''
 
